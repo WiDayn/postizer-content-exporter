@@ -1,0 +1,3 @@
+dist/
+.postizer-sdk/
+*.exe

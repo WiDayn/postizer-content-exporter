@@ -1,0 +1,69 @@
+{
+  "id": "content-exporter",
+  "type": "plugin",
+  "name": "Content Exporter",
+  "version": "0.0.0",
+  "description": "Export all posts, pages, and media into a downloadable ZIP archive.",
+  "runtime": {
+    "kind": "grpc",
+    "platforms": [
+      {
+        "goos": "linux",
+        "goarch": "amd64",
+        "command": "bin/content-exporter-linux-amd64"
+      },
+      {
+        "goos": "linux",
+        "goarch": "arm64",
+        "command": "bin/content-exporter-linux-arm64"
+      },
+      {
+        "goos": "darwin",
+        "goarch": "amd64",
+        "command": "bin/content-exporter-darwin-amd64"
+      },
+      {
+        "goos": "darwin",
+        "goarch": "arm64",
+        "command": "bin/content-exporter-darwin-arm64"
+      },
+      {
+        "goos": "windows",
+        "goarch": "amd64",
+        "command": "bin/content-exporter-windows-amd64.exe"
+      }
+    ]
+  },
+  "services": [
+    {
+      "name": "postizer.plugin.v1.PluginService",
+      "methods": [
+        "Handshake",
+        "InvokeAction",
+        "Shutdown"
+      ]
+    }
+  ],
+  "requires": {
+    "postizer": "v1.3.0",
+    "host_services": [
+      {
+        "name": "postizer.plugin.v1.HostService",
+        "methods": [
+          "CreateContentExport"
+        ]
+      }
+    ]
+  },
+  "ui_entries": [
+    {
+      "id": "export",
+      "outlet": "admin.plugin",
+      "path": "ui/export.json"
+    }
+  ],
+  "permissions": [
+    "content.read",
+    "media.read"
+  ]
+}

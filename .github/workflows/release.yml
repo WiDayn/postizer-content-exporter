@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: WiDayn/Postizer
+          path: .postizer-sdk
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - shell: pwsh
+        run: ./scripts/build-release-asset.ps1
+        env:
+          POSTIZER_PACK_VERSION: ${{ github.ref_name }}
+          POSTIZER_SDK_DIR: ${{ github.workspace }}/.postizer-sdk
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/release/content-exporter-${{ github.ref_name }}.zip
+            dist/release/SHA256SUMS

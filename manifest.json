@@ -1,0 +1,20 @@
+{
+  "id": "content-exporter",
+  "type": "bundle",
+  "name": "Content Exporter",
+  "version": "0.0.0",
+  "description": "Installable plugin bundle for exporting Postizer posts, pages, and media as a ZIP archive.",
+  "source_url": "https://github.com/widayn/postizer-content-exporter",
+  "requires": {
+    "postizer": "v1.3.0"
+  },
+  "packs": [
+    {
+      "path": "plugins/content-exporter"
+    }
+  ],
+  "tags": [
+    "plugin",
+    "exporter"
+  ]
+}
